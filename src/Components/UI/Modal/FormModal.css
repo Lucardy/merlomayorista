@@ -1,0 +1,79 @@
+.form-modal-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+}
+
+.form-modal-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f8fafc;
+}
+
+.form-modal-title {
+    margin: 0;
+    color: #1e293b;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: left;
+    line-height: 1.2;
+}
+
+.form-modal-content {
+    flex: 1;
+    padding: 1.25rem 1.5rem 1.5rem 1.5rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Scrollbar personalizado para el contenido del formulario */
+.form-modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.form-modal-content::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+}
+
+.form-modal-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.form-modal-content::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .form-modal-header {
+        padding: 1.5rem 1.5rem 1rem 1.5rem;
+    }
+    
+    .form-modal-title {
+        font-size: 1.25rem;
+    }
+    
+    .form-modal-content {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-modal-header {
+        padding: 1rem 1rem 0.75rem 1rem;
+    }
+    
+    .form-modal-title {
+        font-size: 1.125rem;
+    }
+    
+    .form-modal-content {
+        padding: 1rem;
+    }
+} 

@@ -1,0 +1,440 @@
+/* Botón flotante para abrir categorías */
+.btn-abrir-categorias {
+    position: fixed;
+    bottom: 80px; /* Posicionado más arriba del botón de WhatsApp (que está a 20px del bottom y tiene ~48px de altura) */
+    right: 20px;
+    z-index: 998;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.5rem;
+    background: linear-gradient(135deg, #066837 0%, #0059ff 100%);
+    border: none;
+    border-radius: 50px;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(6, 104, 55, 0.4);
+    transition: all 0.3s ease;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.btn-abrir-categorias:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(6, 104, 55, 0.5);
+}
+
+.btn-abrir-categorias:active {
+    transform: translateY(0);
+}
+
+.btn-categorias-texto {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.btn-categorias-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 0.5rem;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    backdrop-filter: blur(4px);
+}
+
+/* Overlay del modal */
+.categorias-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.categorias-modal-overlay.abierto {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Modal de categorías */
+.categorias-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: 85vh;
+    background: #ffffff;
+    border-radius: 24px 24px 0 0;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.categorias-modal-overlay.abierto .categorias-modal {
+    transform: translateY(0);
+}
+
+/* Header del modal */
+.categorias-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 1.25rem;
+    border-bottom: 1px solid #e5e7eb;
+    background: #ffffff;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.categorias-modal-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.btn-cerrar-modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: #f1f5f9;
+    border: none;
+    border-radius: 50%;
+    color: #475569;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-cerrar-modal:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+    transform: rotate(90deg);
+}
+
+/* Contenido del modal */
+.categorias-modal-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+.categorias-modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.categorias-modal-content::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.categorias-modal-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.categorias-modal-content::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Item de categoría en modal */
+.categoria-item-modal {
+    margin-bottom: 0.75rem;
+}
+
+.categoria-btn-modal {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    color: #475569;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 56px;
+}
+
+.categoria-btn-modal:hover {
+    background: #f1f5f9;
+    border-color: #066837;
+    color: #066837;
+    transform: translateX(4px);
+}
+
+.categoria-btn-modal.seleccionada {
+    background: linear-gradient(135deg, #066837 0%, #0059ff 100%);
+    border-color: #066837;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(6, 104, 55, 0.25);
+}
+
+.categoria-btn-modal.seleccionada:hover {
+    background: linear-gradient(135deg, #0059ff 0%, #066837 100%);
+    transform: translateX(4px);
+}
+
+.categoria-btn-content {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+}
+
+.categoria-nombre-modal {
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    flex: 1;
+}
+
+.categoria-count-modal {
+    background: rgba(255, 255, 255, 0.3);
+    color: inherit;
+    padding: 0.25rem 0.625rem;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    min-width: 28px;
+    text-align: center;
+}
+
+.categoria-btn-modal:not(.seleccionada) .categoria-count-modal {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.categoria-arrow-modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    font-size: 0.875rem;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.categoria-btn-modal[aria-expanded="true"] .categoria-arrow-modal {
+    transform: rotate(180deg);
+}
+
+/* Contenedor de subcategorías */
+.subcategorias-container-modal {
+    margin-top: 0.5rem;
+    padding-left: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    animation: slideDown 0.2s ease-out;
+}
+
+.subcategoria-btn-modal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    color: #475569;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    width: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 48px;
+}
+
+.subcategoria-btn-modal:hover {
+    background: #f8fafc;
+    border-color: #066837;
+    color: #066837;
+    transform: translateX(8px);
+}
+
+.subcategoria-btn-modal.seleccionada {
+    background: linear-gradient(135deg, #066837 0%, #0059ff 100%);
+    border-color: #066837;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(6, 104, 55, 0.2);
+}
+
+.subcategoria-nombre-modal {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.subcategoria-count-modal {
+    background: rgba(255, 255, 255, 0.3);
+    color: inherit;
+    padding: 0.25rem 0.5rem;
+    border-radius: 10px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    min-width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.subcategoria-btn-modal:not(.seleccionada) .subcategoria-count-modal {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+/* Footer del modal */
+.categorias-modal-footer {
+    padding: 1.25rem 1.25rem;
+    border-top: 1px solid #e5e7eb;
+    background: #ffffff;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+}
+
+.btn-aplicar-categorias {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #066837 0%, #0059ff 100%);
+    border: none;
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    box-shadow: 0 2px 8px rgba(6, 104, 55, 0.25);
+}
+
+.btn-aplicar-categorias:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(6, 104, 55, 0.35);
+}
+
+.btn-aplicar-categorias:active {
+    transform: translateY(0);
+}
+
+/* Animación para subcategorías */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        max-height: 1000px;
+    }
+}
+
+/* Mejoras de accesibilidad */
+.categoria-btn-modal:focus,
+.subcategoria-btn-modal:focus,
+.btn-abrir-categorias:focus,
+.btn-cerrar-modal:focus,
+.btn-aplicar-categorias:focus {
+    outline: 2px solid #066837;
+    outline-offset: 2px;
+}
+
+/* Estilos para pantallas muy pequeñas */
+@media (max-width: 480px) {
+    .btn-abrir-categorias {
+        bottom: 70px; /* Más arriba del botón de WhatsApp en móviles (que está a 15px del bottom y tiene ~40px de altura) */
+        right: 15px;
+        padding: 0.75rem 1.25rem;
+        font-size: 0.9375rem;
+    }
+
+    .categorias-modal {
+        max-height: 90vh;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .categorias-modal-header {
+        padding: 1.25rem 1rem;
+    }
+
+    .categorias-modal-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .categorias-modal-content {
+        padding: 0.875rem;
+    }
+
+    .categoria-btn-modal {
+        padding: 0.875rem 1rem;
+        font-size: 0.9375rem;
+        min-height: 52px;
+    }
+
+    .subcategoria-btn-modal {
+        padding: 0.75rem 0.875rem;
+        font-size: 0.875rem;
+        min-height: 44px;
+    }
+
+    .categorias-modal-footer {
+        padding: 1rem;
+    }
+
+    .btn-aplicar-categorias {
+        padding: 0.875rem;
+        font-size: 0.9375rem;
+    }
+}
+
+/* Estilos para pantallas medianas (tablets en modo vertical) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .btn-abrir-categorias {
+        bottom: 75px; /* Más arriba del botón de WhatsApp en tablets */
+        right: 15px;
+    }
+
+    .categorias-modal {
+        max-width: 500px;
+        border-radius: 24px;
+        max-height: 80vh;
+    }
+
+    .categorias-modal-overlay {
+        align-items: center;
+    }
+}

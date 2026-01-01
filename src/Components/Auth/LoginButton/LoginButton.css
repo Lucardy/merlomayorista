@@ -1,0 +1,110 @@
+/* --- LOGIN BUTTON MINIMALISTA --- */
+
+.login-button {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    position: relative;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    /* Asegurar alineación vertical en el navbar */
+    margin: 0;
+    vertical-align: middle;
+    color: #066837;
+}
+
+/* Contenedor para alineación en navbar */
+.login-button-container {
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.login-button:hover {
+    background: linear-gradient(135deg, #066837 0%, #0a7a45 100%);
+    border-color: #066837;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(6, 104, 55, 0.2);
+    color: #066837;
+}
+
+.login-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.login-button:focus {
+    outline: none;
+    border-color: #066837;
+    box-shadow: 0 0 0 3px rgba(6, 104, 55, 0.1), 0 4px 12px rgba(6, 104, 55, 0.2);
+}
+
+.login-button-icon {
+    font-size: 1.125rem;
+    color: #066837;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.login-button:hover .login-button-icon {
+    color: #ffffff;
+}
+
+.login-button:focus .login-button-icon {
+    color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .login-button {
+        padding: 0.625rem;
+        min-width: 40px;
+        height: 40px;
+        border-radius: 10px;
+    }
+
+    .login-button-icon {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-button {
+        padding: 0.5rem;
+        min-width: 36px;
+        height: 36px;
+        border-radius: 8px;
+    }
+
+    .login-button-icon {
+        font-size: 0.875rem;
+    }
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    .login-button,
+    .login-button-icon {
+        transition: none;
+    }
+}
+
+/* Estados de carga */
+.login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.login-button:disabled:hover {
+    transform: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+} 

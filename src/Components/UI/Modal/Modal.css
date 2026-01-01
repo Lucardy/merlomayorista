@@ -1,0 +1,336 @@
+.modal-ui-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 4000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: modal-fade-in 0.3s ease;
+    padding: 1rem;
+    backdrop-filter: blur(4px);
+}
+
+.modal-ui-content {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    padding: 2rem 1.25rem 1.25rem 1.25rem;
+    min-width: 320px;
+    max-width: 640px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modal-pop-in 0.3s ease;
+    width: 100%;
+    border: 1px solid #e5e7eb;
+}
+
+.modal-ui-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255,255,255,0.9);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.modal-ui-close:hover { 
+    color: #374151; 
+    background: rgba(255,255,255,1);
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Responsive breakpoints */
+@media (min-width: 480px) {
+    .modal-ui-content {
+        min-width: 400px;
+        max-width: 90vw;
+    }
+}
+
+@media (min-width: 768px) {
+    .modal-ui-content {
+        min-width: 500px;
+        max-width: 80vw;
+        padding: 2.5rem 2rem 2rem 2rem;
+    }
+    
+    .modal-ui-close {
+        font-size: 1.5rem;
+        top: 1.25rem;
+        right: 1.25rem;
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .modal-ui-content {
+        min-width: 600px;
+        max-width: 70vw;
+        padding: 3rem 2.5rem 2.5rem 2.5rem;
+    }
+}
+
+@media (min-width: 1280px) {
+    .modal-ui-content {
+        min-width: 700px;
+        max-width: 60vw;
+    }
+}
+
+@media (min-width: 1536px) {
+    .modal-ui-content {
+        min-width: 800px;
+        max-width: 40vw;
+    }
+}
+
+/* Variantes de tamaño */
+.modal-ui-content.modal-sm {
+    min-width: 320px;
+    max-width: 400px;
+}
+
+.modal-ui-content.modal-md {
+    min-width: 500px;
+    max-width: 600px;
+}
+
+.modal-ui-content.modal-lg {
+    min-width: 700px;
+    max-width: 800px;
+}
+
+.modal-ui-content.modal-xl {
+    min-width: 900px;
+    max-width: 1000px;
+}
+
+.modal-ui-content.modal-producto-ancho {
+    max-width: 1100px !important;
+    width: 100%;
+    min-width: 800px;
+    max-height: 85vh !important;
+    height: auto;
+    overflow-y: visible;
+    padding: 0 !important;
+    border-radius: 20px;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+}
+
+/* Responsive para modal de producto */
+@media (max-width: 1024px) {
+    .modal-ui-content.modal-producto-ancho {
+        min-width: 95vw;
+        max-width: 95vw;
+        max-height: 90vh !important;
+    }
+}
+
+@media (max-width: 900px) {
+    .modal-ui-content.modal-producto-ancho {
+        min-width: 98vw;
+        max-width: 98vw;
+        max-height: 95vh !important;
+        border-radius: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .modal-ui-content.modal-producto-ancho {
+        min-width: 99vw;
+        max-width: 99vw;
+        max-height: 98vh !important;
+        border-radius: 12px;
+    }
+    
+    .modal-ui-overlay {
+        padding: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-ui-content.modal-producto-ancho {
+        min-width: 100vw;
+        max-width: 100vw;
+        max-height: 100vh !important;
+        border-radius: 0;
+    }
+    
+    .modal-ui-overlay {
+        padding: 0;
+    }
+}
+
+/* Modal para formulario de productos */
+.modal-ui-content.modal-form-producto {
+    max-width: 600px !important;
+    width: 100%;
+    min-width: 400px;
+    max-height: 85vh !important;
+    height: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 !important;
+    border-radius: 20px;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+}
+
+/* Scrollbar personalizado para el modal de formulario de productos */
+.modal-ui-content.modal-form-producto::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-ui-content.modal-form-producto::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.modal-ui-content.modal-form-producto::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.modal-ui-content.modal-form-producto::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Asegurar que el botón de cerrar permanezca visible en el modal de formulario */
+.modal-ui-content.modal-form-producto .modal-ui-close {
+    position: sticky;
+    top: 1rem;
+    z-index: 20;
+}
+
+/* Clases estandarizadas para formularios modales */
+.modal-ui-content.modal-form {
+    max-width: 600px !important;
+    width: 100%;
+    min-width: 400px;
+    max-height: 85vh !important;
+    height: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 !important;
+    border-radius: 20px;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+}
+
+.modal-ui-content.modal-form-sm {
+    max-width: 500px !important;
+    min-width: 350px;
+}
+
+.modal-ui-content.modal-form-md {
+    max-width: 600px !important;
+    min-width: 400px;
+}
+
+.modal-ui-content.modal-form-lg {
+    max-width: 700px !important;
+    min-width: 500px;
+}
+
+.modal-ui-content.modal-form-xl {
+    max-width: 800px !important;
+    min-width: 600px;
+}
+
+/* Scrollbar personalizado para formularios modales */
+.modal-ui-content.modal-form::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-ui-content.modal-form::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.modal-ui-content.modal-form::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.modal-ui-content.modal-form::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Asegurar que el botón de cerrar permanezca visible en formularios modales */
+.modal-ui-content.modal-form .modal-ui-close,
+.modal-ui-content.modal-form-producto .modal-ui-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 20;
+}
+
+@media (min-width: 768px) {
+    .modal-ui-content.modal-form .modal-ui-close,
+    .modal-ui-content.modal-form-producto .modal-ui-close {
+        top: 1.25rem;
+        right: 1.25rem;
+    }
+}
+
+/* Responsive para formularios modales */
+@media (max-width: 768px) {
+    .modal-ui-content.modal-form,
+    .modal-ui-content.modal-form-sm,
+    .modal-ui-content.modal-form-md,
+    .modal-ui-content.modal-form-lg,
+    .modal-ui-content.modal-form-xl {
+        min-width: 95vw;
+        max-width: 95vw;
+        margin: 1rem;
+        overflow-x: hidden;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-ui-content.modal-form,
+    .modal-ui-content.modal-form-sm,
+    .modal-ui-content.modal-form-md,
+    .modal-ui-content.modal-form-lg,
+    .modal-ui-content.modal-form-xl {
+        min-width: 98vw;
+        max-width: 98vw;
+        margin: 0.5rem;
+    }
+}
+
+@keyframes modal-fade-in {
+    from { 
+        opacity: 0; 
+        backdrop-filter: blur(0px);
+    }
+    to { 
+        opacity: 1; 
+        backdrop-filter: blur(4px);
+    }
+}
+
+@keyframes modal-pop-in {
+    from { 
+        opacity: 0; 
+        transform: scale(0.9) translateY(-20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: scale(1) translateY(0); 
+    }
+} 

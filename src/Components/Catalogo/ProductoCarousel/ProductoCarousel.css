@@ -1,0 +1,17 @@
+.pcarousel { margin-top: 1.5rem; }
+.pcarousel-title { margin: 0 0 0.75rem 0; font-size: 1.25rem; color: #111827; }
+.pcarousel-container { position: relative; }
+.pcarousel-viewport { overflow: hidden; }
+.pcarousel-track { display: grid; grid-auto-flow: column; grid-auto-columns: 260px; gap: 1rem; justify-content: start; align-items: stretch; }
+.pcarousel-item { min-width: 0; }
+.pcarousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: #fff; border: 1px solid #e5e7eb; width: 40px; height: 40px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; color: #1f2937; box-shadow: 0 2px 6px rgba(0,0,0,0.08); cursor: pointer; }
+.pcarousel-btn.prev { left: -16px; }
+.pcarousel-btn.next { right: -16px; }
+
+@media (max-width: 700px) {
+  .pcarousel-track { grid-auto-columns: 220px; }
+  .pcarousel-btn.prev { left: 4px; }
+  .pcarousel-btn.next { right: 4px; }
+}
+
+

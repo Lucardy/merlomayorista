@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# Permitir acceso a recursos importantes
+Allow: /logo-merlo.png
+Allow: /favicon.ico
+Allow: /sitemap.xml
+
+# Bloquear acceso a archivos sensibles
+Disallow: /api/
+Disallow: /.env
+Disallow: /node_modules/
+Disallow: /src/
+Disallow: /vendor/
+Disallow: /*.log
+Disallow: /debug.html
+
+# Sitemap
+Sitemap: https://merlomayorista.com/sitemap.xml
+
+# Crawl-delay para ser respetuoso con el servidor
+Crawl-delay: 1
+
+

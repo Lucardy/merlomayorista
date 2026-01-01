@@ -1,0 +1,130 @@
+.buscador {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.buscador-input-container {
+    position: relative;
+    width: 100%;
+}
+
+/* Estilos específicos para el input del buscador */
+.buscador-input-container .ui-input-group {
+    margin-bottom: 0;
+}
+
+.buscador-input-container .ui-input {
+    padding-right: 3rem;
+    padding-left: 1rem;
+    background-color: var(--color-bg);
+    border-color: var(--color-border);
+    transition: all 0.3s ease;
+}
+
+.buscador-input-container .ui-input:focus {
+    background-color: var(--color-surface);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(26, 54, 93, 0.25);
+}
+
+/* Icono de búsqueda */
+.buscador-icon {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-40%);
+    color: var(--color-muted);
+    font-size: 1rem;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* Botón de limpiar */
+.buscador-limpiar {
+    position: absolute;
+    right: 2.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--color-muted);
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.buscador-limpiar:hover {
+    color: var(--color-fg);
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.buscador-limpiar:focus {
+    outline: none;
+    color: var(--color-primary);
+    background-color: rgba(26, 54, 93, 0.1);
+}
+
+/* Variantes del buscador */
+.buscador.buscador-compacto .buscador-input-container .ui-input {
+    padding: 0.5rem 2.5rem 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.buscador.buscador-compacto .buscador-icon {
+    right: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.buscador.buscador-compacto .buscador-limpiar {
+    right: 2rem;
+    font-size: 0.8rem;
+}
+
+/* Buscador sin icono */
+.buscador.buscador-sin-icono .buscador-input-container .ui-input {
+    padding-left: 1rem;
+}
+
+/* Buscador sin botón de limpiar */
+.buscador.buscador-sin-limpiar .buscador-input-container .ui-input {
+    padding-right: 1rem;
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+    .buscador {
+        max-width: 100%;
+    }
+
+    .buscador-input-container .ui-input {
+        font-size: 0.9rem;
+        padding: 0.7rem 2.5rem 0.7rem 1rem;
+    }
+
+    .buscador-icon {
+        right: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .buscador-limpiar {
+        right: 2rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Animación de carga (opcional) */
+.buscador.buscando .buscador-icon {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: translateY(-50%) rotate(0deg); }
+    100% { transform: translateY(-50%) rotate(360deg); }
+} 

@@ -1,0 +1,168 @@
+/* --- BOTONES DE ACCIÓN REDISEÑADOS --- */
+
+.botones-accion-rediseñado {
+    display: flex;
+    flex-direction: row;
+    gap: 1.25rem;
+    margin-top: 2rem;
+    width: 100%;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.boton-wrap { position: relative; flex: 1 1 0; }
+.float-indicator { position: absolute; top: -10px; right: 12px; transform: translateY(-100%); background: #111827; color: #fff; padding: 6px 10px; border-radius: 9999px; font-size: 0.75rem; box-shadow: 0 6px 18px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 6px; opacity: 0.95; }
+.float-indicator.success { background: #059669; }
+.float-indicator.whatsapp { background: #128c7e; }
+
+.boton-carrito {
+    flex: 1 1 0;
+    min-width: 0;
+    border-radius: 16px !important;
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    padding: 1rem 0 !important;
+    min-height: 56px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08) !important;
+    transition: all 0.2s cubic-bezier(0.4,0,0.2,1) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    outline: none;
+    border: none;
+    position: relative;
+    cursor: pointer !important;
+}
+
+/* Brillo sutil al hover */
+.boton-carrito::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 120%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+    transition: left 0.5s ease;
+    pointer-events: none;
+    border-radius: inherit;
+}
+.boton-carrito:hover::before { left: 100%; }
+
+.boton-carrito:focus-visible {
+    box-shadow: 0 0 0 3px rgba(6,104,55,0.3), 0 8px 24px rgba(0,0,0,0.12) !important;
+}
+
+.boton-carrito:active {
+    transform: translateY(0) scale(0.99);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12) !important;
+}
+
+.boton-carrito:disabled {
+    opacity: 0.6 !important;
+    cursor: not-allowed !important;
+    filter: grayscale(12%);
+}
+
+.boton-whatsapp {
+    background: linear-gradient(135deg, #25d366 0%, #128c7e 100%) !important;
+    color: #fff !important;
+    border: none !important;
+}
+.boton-whatsapp:hover:not(:disabled),
+.boton-whatsapp:focus-visible {
+    background: linear-gradient(135deg, #128c7e 0%, #0d6b5f 100%) !important;
+    color: #fff !important;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.18) !important;
+}
+
+.boton-copiar {
+    background: linear-gradient(135deg, #ffffff 0%, #eef2f7 100%) !important;
+    color: #066837 !important;
+    border: 2px solid #066837 !important;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+}
+.boton-copiar:hover:not(:disabled),
+.boton-copiar:focus-visible {
+    background: linear-gradient(135deg, #066837 0%, #0059ff 100%) !important;
+    color: #ffffff !important;
+    border-color: #066837 !important;
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 24px rgba(6, 104, 55, 0.2) !important;
+}
+.boton-copiar.copiado {
+    background: linear-gradient(135deg, #d1fae5 0%, #bbf7d0 100%) !important;
+    color: #066837 !important;
+    border-color: #066837 !important;
+}
+.boton-copiar.copiado:hover:not(:disabled),
+.boton-copiar.copiado:focus-visible {
+    background: #bbf7d0 !important;
+    color: #0a7a45 !important;
+    border-color: #0a7a45 !important;
+}
+
+.boton-carrito .ui-btn-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.boton-carrito svg {
+    font-size: 1.3rem;
+    margin-right: 0.5rem;
+    flex-shrink: 0;
+}
+
+/* Estilos específicos para el icono de WhatsApp */
+.boton-whatsapp svg {
+    font-size: 1.5rem;
+    margin-right: 0.75rem;
+    margin-left: 0.5rem;
+}
+
+@media (max-width: 900px) {
+    .botones-accion-rediseñado {
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+    .boton-carrito {
+        font-size: 1rem !important;
+        padding: 0.9rem 0 !important;
+        min-height: 52px;
+        border-radius: 14px !important;
+    }
+    .boton-carrito svg {
+        font-size: 1.1rem;
+        margin-right: 0.4rem;
+    }
+    .boton-whatsapp svg {
+        font-size: 1.3rem;
+        margin-right: 0.6rem;
+        margin-left: 0.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .botones-accion-rediseñado {
+        gap: 0.75rem;
+        margin-top: 1rem;
+    }
+    .boton-carrito {
+        font-size: 0.95rem !important;
+        padding: 0.85rem 0 !important;
+        min-height: 48px;
+        border-radius: 12px !important;
+    }
+    .boton-carrito svg {
+        font-size: 1rem;
+        margin-right: 0.3rem;
+    }
+    .boton-whatsapp svg {
+        font-size: 1.2rem;
+        margin-right: 0.5rem;
+        margin-left: 0.15rem;
+    }
+} 

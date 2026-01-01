@@ -1,0 +1,41 @@
+/* Grid fijo de 3 columnas en desktop, 2 en tablet, 1 en móvil */
+.productos-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    width: 100%;
+    background: none;
+    box-sizing: border-box;
+}
+
+.producto-card-skeleton {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1rem;
+  background: #fff;
+}
+.skeleton-img { height: 160px; border-radius: 8px; background: linear-gradient(90deg,#f3f4f6,#e5e7eb,#f3f4f6); background-size: 200% 100%; animation: shine 1.2s infinite; }
+.skeleton-line { height: 12px; margin-top: 10px; border-radius: 6px; background: linear-gradient(90deg,#f3f4f6,#e5e7eb,#f3f4f6); background-size: 200% 100%; animation: shine 1.2s infinite; }
+.skeleton-line.short { width: 40%; }
+.skeleton-line.medium { width: 70%; }
+.skeleton-line.long { width: 90%; }
+@keyframes shine { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+@media (max-width: 1024px) {
+    .productos-lista {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 1.25rem;
+        padding: 1.25rem 0;
+    }
+}
+
+@media (max-width: 700px) {
+    .productos-lista {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1rem;
+        padding: 1rem 0;
+    }
+}
+
+/* No hay reglas de modo oscuro, todo queda con fondo blanco. */ 

@@ -1,0 +1,198 @@
+/* --- TOAST NOTIFICATIONS MINIMALISTA --- */
+
+.toast-container {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    pointer-events: none;
+}
+
+.toast-container .toast {
+    pointer-events: auto;
+}
+
+@keyframes toast-in-center {
+    from { 
+        opacity: 0; 
+        transform: translateY(30px) scale(0.9); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1); 
+    }
+}
+
+@keyframes toast-in-mobile {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px) scale(0.95); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1); 
+    }
+}
+
+.toast {
+    position: relative;
+    min-width: 320px;
+    max-width: 90vw;
+    background: #ffffff;
+    color: #1f2937;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    padding: 1rem 3rem 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 2px solid #e5e7eb;
+    animation: toast-in-center 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.toast-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.toast-message {
+    flex: 1;
+    line-height: 1.4;
+}
+
+.toast-info { 
+    border-left: 6px solid #3b82f6; 
+    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+    border-color: #3b82f6;
+}
+
+.toast-info .toast-icon {
+    color: #3b82f6;
+}
+
+.toast-success { 
+    border-left: 6px solid #10b981; 
+    background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
+    border-color: #10b981;
+}
+
+.toast-success .toast-icon {
+    color: #10b981;
+}
+
+.toast-error { 
+    border-left: 6px solid #ef4444; 
+    background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+    border-color: #ef4444;
+}
+
+.toast-error .toast-icon {
+    color: #ef4444;
+}
+
+.toast-warning { 
+    border-left: 6px solid #f59e0b; 
+    background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+    border-color: #f59e0b;
+}
+
+.toast-warning .toast-icon {
+    color: #f59e0b;
+}
+
+/* Animación de pulso sutil para notificaciones importantes */
+.toast-success {
+    animation: toast-in-center 0.3s cubic-bezier(0.4, 0, 0.2, 1), toast-pulse 2s ease-in-out 0.5s;
+}
+
+.toast-error {
+    animation: toast-in-center 0.3s cubic-bezier(0.4, 0, 0.2, 1), toast-pulse 2s ease-in-out 0.5s;
+}
+
+@keyframes toast-pulse {
+    0%, 100% {
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    }
+    50% {
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    }
+}
+
+.toast-close { 
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    color: #6b7280;
+    cursor: pointer;
+    margin-left: auto;
+    transition: all 0.2s ease;
+    padding: 0.25rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    font-weight: bold;
+}
+
+.toast-close:hover { 
+    color: #374151; 
+    background: rgba(0, 0, 0, 0.08);
+    transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .toast-container {
+        bottom: 1rem;
+        left: 1rem;
+        right: 1rem;
+        transform: none;
+    }
+    
+    .toast {
+        min-width: auto;
+        max-width: none;
+        width: 100%;
+        font-size: 0.9rem;
+        padding: 0.875rem 2.5rem 0.875rem 1rem;
+        animation: toast-in-mobile 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border-radius: 10px;
+    }
+    
+    .toast-icon {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .toast-container {
+        bottom: 0.5rem;
+        left: 0.5rem;
+        right: 0.5rem;
+    }
+    
+    .toast {
+        font-size: 0.85rem;
+        padding: 0.75rem 2.25rem 0.75rem 0.875rem;
+        border-radius: 8px;
+        min-width: auto;
+    }
+    
+    .toast-icon {
+        font-size: 1rem;
+    }
+    
+    .toast-close {
+        font-size: 1.2rem;
+        min-width: 24px;
+        height: 24px;
+    }
+} 

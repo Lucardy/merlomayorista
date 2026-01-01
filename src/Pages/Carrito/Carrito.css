@@ -1,0 +1,213 @@
+/* --- PÁGINA DE CARRITO MINIMALISTA --- */
+
+.carrito-page {
+    padding: 2rem;
+    min-height: calc(100vh - 200px);
+    background-color: #fafafa;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.carrito-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.carrito-container h1 {
+    font-size: 1.875rem;
+    color: #066837;
+    margin-bottom: 2rem;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.carrito-vacio {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+    position: relative;
+    overflow: hidden;
+}
+
+.carrito-vacio::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #066837, #0059ff);
+    border-radius: 16px 16px 0 0;
+}
+
+.carrito-vacio p {
+    font-size: 1.125rem;
+    color: #64748b;
+    margin-bottom: 2rem;
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+}
+
+.btn-continuar {
+    padding: 0.875rem 1.75rem;
+    background: linear-gradient(135deg, #066837 0%, #0059ff 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: 0.025em;
+    box-shadow: 0 2px 8px rgba(6, 104, 55, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-continuar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-continuar:hover {
+    background: linear-gradient(135deg, #0a7a45 0%, #0047cc 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(6, 104, 55, 0.35);
+}
+
+.btn-continuar:hover::before {
+    left: 100%;
+}
+
+.btn-continuar:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25);
+}
+
+.btn-continuar:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(6, 104, 55, 0.3), 0 6px 20px rgba(6, 104, 55, 0.35);
+}
+
+/* Estilos específicos para el botón vaciar carrito */
+.btn-continuar[style*="dc2626"] {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25) !important;
+}
+
+.btn-continuar[style*="dc2626"]:hover {
+    background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%) !important;
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35) !important;
+}
+
+.btn-continuar[style*="dc2626"]:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.3), 0 6px 20px rgba(220, 38, 38, 0.35) !important;
+}
+
+.carrito-content {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.carrito-main-left {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+}
+
+.carrito-side {
+    position: sticky;
+    top: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .carrito-content {
+        grid-template-columns: 1fr 350px;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .carrito-content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .carrito-side {
+        position: static;
+    }
+
+
+}
+
+@media (max-width: 768px) {
+    .carrito-page {
+        padding: 1.5rem;
+    }
+    
+    .carrito-container h1 {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .carrito-vacio {
+        padding: 3rem 1.5rem;
+    }
+    
+    .carrito-vacio p {
+        font-size: 1rem;
+    }
+    
+    .btn-continuar {
+        padding: 0.75rem 1.25rem;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .carrito-page {
+        padding: 1rem;
+    }
+    
+    .carrito-container h1 {
+        font-size: 1.25rem;
+        margin-bottom: 1.25rem;
+    }
+    
+    .carrito-vacio {
+        padding: 2rem 1rem;
+    }
+    
+    .carrito-vacio p {
+        font-size: 0.875rem;
+    }
+    
+    .btn-continuar {
+        padding: 0.625rem 1rem;
+        font-size: 0.75rem;
+    }
+    
+    .carrito-content {
+        gap: 1rem;
+    }
+    
+    .carrito-main-left {
+        gap: 1rem;
+    }
+} 

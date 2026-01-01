@@ -1,0 +1,292 @@
+/* --- USER MENU MINIMALISTA --- */
+
+.user-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.user-menu-button {
+    position: relative;
+    color: var(--color-fg);
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-surface) 100%);
+    border: 1px solid var(--color-border);
+    cursor: pointer;
+    min-width: 44px;
+    height: 44px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.user-menu-button:hover {
+    background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-surface) 100%);
+    border-color: var(--color-border);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.user-menu-button:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(26, 54, 93, 0.1), 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.user-menu-icon {
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.user-menu-button:hover .user-menu-icon {
+    color: var(--color-fg);
+}
+
+.user-menu-button:focus .user-menu-icon {
+    color: var(--color-primary);
+}
+
+.user-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15), 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding: 1.25rem;
+    min-width: 240px;
+    display: block;
+    z-index: 1000;
+    border: 1px solid rgba(203, 213, 225, 0.3);
+    margin-top: 0.5rem;
+    animation: dropdownSlideIn 0.2s ease-out;
+    backdrop-filter: blur(10px);
+}
+
+@keyframes dropdownSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.user-info {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(203, 213, 225, 0.4);
+    margin-bottom: 0.75rem;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border-radius: 12px;
+    margin: -0.5rem -0.5rem 0.75rem -0.5rem;
+}
+
+.user-name {
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 1rem;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+}
+
+.user-dropdown-link,
+.user-dropdown-button {
+    display: block;
+    width: 100%;
+    padding: 0.875rem 1.25rem;
+    text-align: left;
+    text-decoration: none;
+    color: #475569;
+    background: none;
+    border: none;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 10px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.user-dropdown-link:hover,
+.user-dropdown-button:hover {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    color: #1e293b;
+    transform: translateX(2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.user-dropdown-link:focus,
+.user-dropdown-button:focus {
+    outline: none;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    color: #1e293b;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.admin-link {
+    color: #3b82f6;
+    font-weight: 600;
+}
+
+.admin-link:hover {
+    color: #2563eb;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+}
+
+.logout-button {
+    border-top: 1px solid rgba(203, 213, 225, 0.4);
+    margin-top: 0.75rem;
+    padding-top: 0.875rem;
+    color: #dc2626;
+    font-weight: 600;
+    background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.logout-button:hover {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    color: #b91c1c;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .user-menu-button {
+        padding: 0.625rem;
+        min-width: 40px;
+        height: 40px;
+        border-radius: 10px;
+    }
+
+    .user-menu-icon {
+        font-size: 1.1rem;
+    }
+
+    .user-dropdown {
+        min-width: 200px;
+        padding: 0.875rem;
+        margin-top: 0.375rem;
+    }
+
+    .user-dropdown-link,
+    .user-dropdown-button {
+        padding: 0.625rem 0.875rem;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .user-menu-button {
+        padding: 0.5rem;
+        min-width: 36px;
+        height: 36px;
+        border-radius: 8px;
+    }
+
+    .user-menu-icon {
+        font-size: 1rem;
+    }
+
+    .user-dropdown {
+        min-width: 180px;
+        padding: 0.75rem;
+        margin-top: 0.25rem;
+    }
+
+    .user-dropdown-link,
+    .user-dropdown-button {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .user-name {
+        font-size: 0.85rem;
+    }
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    .user-menu-button,
+    .user-dropdown-link,
+    .user-dropdown-button {
+        transition: none;
+    }
+
+    .user-dropdown {
+        animation: none;
+    }
+}
+
+/* Estados de carga */
+.user-menu-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.user-menu-button:disabled:hover {
+    transform: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Estilos responsivos para móviles */
+@media (max-width: 768px) {
+    .user-dropdown {
+        position: fixed;
+        top: 90px;
+        left: 50%;
+        transform: translateX(-50%);
+        min-width: 280px;
+        max-width: 90vw;
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.18), 0 4px 20px rgba(0,0,0,0.1);
+        padding: 1.5rem 1.25rem;
+        z-index: 3000;
+        display: block;
+        margin-top: 0;
+        animation: dropdownSlideIn 0.2s ease-out;
+        border: 1px solid rgba(203, 213, 225, 0.3);
+        backdrop-filter: blur(10px);
+    }
+
+    .user-dropdown-link,
+    .user-dropdown-button {
+        font-size: 1.1rem;
+        padding: 1rem 1.25rem;
+        text-align: center;
+        border-radius: 12px;
+        margin-bottom: 0.5rem;
+    }
+
+    .user-info {
+        text-align: center;
+        font-weight: 700;
+        margin-bottom: 1.25rem;
+        font-size: 1.1rem;
+        background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        border-radius: 12px;
+        padding: 1.25rem;
+    }
+
+    .user-menu:hover .user-dropdown {
+        display: none;
+    }
+
+    .user-menu.active .user-dropdown {
+        display: block;
+    }
+} 

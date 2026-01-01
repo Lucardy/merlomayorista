@@ -1,0 +1,60 @@
+.paginacion-catalogo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 3rem 0;
+    flex-wrap: wrap;
+    padding: 1rem;
+}
+
+.btn-pagina {
+    padding: 0.625rem 1.125rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-muted);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 44px;
+    text-align: center;
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.btn-pagina:hover:not(:disabled) {
+    background-color: #f8fafc;
+    border-color: #066837;
+    color: #066837;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(6, 104, 55, 0.15);
+}
+
+.btn-pagina.activa {
+    background-color: #066837;
+    border-color: #066837;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(6, 104, 55, 0.3);
+}
+
+.btn-pagina:disabled {
+    background-color: var(--color-bg);
+    color: #ccc;
+    cursor: not-allowed;
+}
+
+.puntos {
+    color: var(--color-muted);
+    padding: 0 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .paginacion-catalogo {
+        gap: 0.25rem;
+    }
+
+    .btn-pagina {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+    }
+} 

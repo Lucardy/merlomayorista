@@ -1,0 +1,43 @@
+/* Estilos para el contenedor principal del formulario de productos */
+.form-producto-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Scrollbar personalizado para el contenedor */
+.form-producto-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.form-producto-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.form-producto-container::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.form-producto-container::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Estilos globales para elementos dentro del contenedor */
+.form-producto-container * {
+    box-sizing: border-box;
+}
+
+.form-producto-container input,
+.form-producto-container select,
+.form-producto-container textarea {
+    font-family: inherit;
+}
+
+.form-producto-container label {
+    font-weight: 500;
+} 

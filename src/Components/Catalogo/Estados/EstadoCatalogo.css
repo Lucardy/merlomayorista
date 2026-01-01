@@ -1,0 +1,103 @@
+.estado-catalogo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+    text-align: center;
+    background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-bg) 100%);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    min-height: 250px;
+    border: 1px solid var(--color-border);
+}
+
+.estado-catalogo p {
+    margin-top: 1.5rem;
+    color: var(--color-muted);
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* Estado de carga */
+.estado-catalogo.loading {
+    min-height: 200px;
+}
+
+.estado-catalogo.loading p {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.estado-catalogo.loading p::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--color-border);
+    border-top: 3px solid var(--color-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* Estado de error */
+.estado-catalogo.error p {
+    color: var(--color-danger);
+    font-size: 1.2rem;
+}
+
+.estado-catalogo.error p::before {
+    content: '⚠️';
+    margin-right: 0.5rem;
+    font-size: 1.5rem;
+}
+
+/* Estado vacío */
+.estado-catalogo.empty {
+    background-color: var(--color-surface);
+    border: 2px dashed var(--color-border);
+}
+
+.estado-catalogo.empty p {
+    color: var(--color-muted);
+    font-size: 1.2rem;
+}
+
+.estado-catalogo.empty p::before {
+    content: '🔍';
+    margin-right: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.estado-catalogo.cargando .icono-spinner {
+    font-size: 2.5rem;
+    color: #4a90e2;
+    animation: spin 1s linear infinite;
+}
+
+.estado-catalogo.error .icono-error {
+    font-size: 2.5rem;
+    color: #e74c3c;
+}
+
+.estado-catalogo.vacio .icono-vacio {
+    font-size: 2.5rem;
+    color: #95a5a6;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+    .estado-catalogo {
+        padding: 1.5rem;
+    }
+
+    .estado-catalogo p {
+        font-size: 1rem;
+    }
+} 

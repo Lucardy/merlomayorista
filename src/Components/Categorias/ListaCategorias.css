@@ -1,0 +1,65 @@
+.categorias-lista ul {
+    list-style: none;
+    padding: 0;
+}
+
+.categorias-lista li {
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+}
+
+.categorias-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.categoria-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+}
+
+.categoria-info {
+    flex: 1;
+}
+
+.categoria-info h3 {
+    margin: 0 0 5px 0;
+}
+
+.categoria-info p {
+    margin: 0;
+    color: #666;
+}
+
+.categoria-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.categorias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.categoria-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+@media (max-width: 768px) {
+    .categorias-grid {
+        grid-template-columns: 1fr;
+    }
+} 

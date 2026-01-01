@@ -1,0 +1,8 @@
+.ui-checkbox { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.ui-checkbox input { display: none; }
+.ui-checkbox .box { width: 18px; height: 18px; border: 2px solid var(--color-border); border-radius: 4px; position: relative; background: var(--color-surface); }
+.ui-checkbox input:checked + .box { background: var(--color-primary); border-color: var(--color-primary); }
+.ui-checkbox input:checked + .box:after { content: ''; position: absolute; left: 5px; top: 1px; width: 4px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.ui-checkbox .label { font-size: .9rem; color: var(--color-fg); }
+.ui-checkbox.disabled { opacity: .6; cursor: not-allowed; }
+

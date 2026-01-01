@@ -1,0 +1,250 @@
+.formulario-cliente {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+    border: 1px solid #f0f0f0;
+    position: relative;
+    overflow: hidden;
+}
+
+.formulario-cliente::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #066837, #0059ff);
+    border-radius: 12px 12px 0 0;
+}
+
+.formulario-titulo {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #066837;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.formulario-subtitulo {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #066837;
+    margin: 1.5rem 0 1rem 0;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.formulario-grupo {
+    margin-bottom: 1.25rem;
+}
+
+.formulario-label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #066837;
+    letter-spacing: 0.2px;
+}
+
+.formulario-input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    background: #f7fafc;
+    margin-bottom: 0.1rem;
+}
+
+.formulario-input:hover {
+    border-color: #066837;
+    background: #ffffff;
+}
+
+.formulario-input:focus {
+    outline: none;
+    border-color: #066837;
+    box-shadow: 0 0 0 3px rgba(6, 104, 55, 0.12);
+    background: #fff;
+}
+
+.formulario-input::placeholder {
+    color: #a0aec0;
+}
+
+.formulario-radio-group {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.formulario-radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    color: #066837;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.formulario-radio-group label:hover {
+    background-color: rgba(6, 104, 55, 0.05);
+    color: #0a7a45;
+}
+
+.formulario-radio-group input[type="radio"] {
+    accent-color: #066837;
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: 0.3em;
+}
+
+.formulario-error {
+    color: #dc2626;
+    font-size: 0.92rem;
+    margin-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    font-weight: 500;
+}
+
+.formulario-error::before {
+    content: "⚠️ ";
+    font-size: 1em;
+}
+
+.formulario-direccion-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Estilos específicos para los componentes UI dentro del formulario */
+.formulario-cliente .ui-input-label,
+.formulario-cliente .ui-textarea-label,
+.formulario-cliente .ui-radio-label {
+    font-weight: 600;
+    color: #066837;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.2px;
+}
+
+.formulario-cliente .ui-input-group,
+.formulario-cliente .ui-textarea-group,
+.formulario-cliente .ui-radio-group {
+    margin-bottom: 1.5rem;
+}
+
+.formulario-cliente .ui-input,
+.formulario-cliente .ui-textarea {
+    width: calc(100% - 2rem);
+    margin: 0 1rem;
+    box-sizing: border-box;
+}
+
+.formulario-cliente .ui-radio-options {
+    margin: 0 1rem;
+}
+
+.formulario-cliente .ui-radio-options {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.formulario-cliente .ui-radio-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    color: #066837;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.formulario-cliente .ui-radio-option:hover {
+    background-color: rgba(6, 104, 55, 0.05);
+    color: #0a7a45;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .formulario-cliente {
+        padding: 2rem;
+    }
+    
+    .formulario-cliente .ui-input,
+    .formulario-cliente .ui-textarea {
+        width: calc(100% - 1.5rem);
+        margin: 0 0.75rem;
+    }
+    
+    .formulario-cliente .ui-radio-options {
+        margin: 0 0.75rem;
+    }
+
+    .formulario-direccion-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .formulario-titulo {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+    }
+
+    .formulario-subtitulo {
+        font-size: 1.1rem;
+        margin: 1rem 0 0.75rem 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .formulario-cliente {
+        padding: 1.5rem;
+    }
+    
+    .formulario-cliente .ui-input,
+    .formulario-cliente .ui-textarea {
+        width: calc(100% - 1rem);
+        margin: 0 0.5rem;
+    }
+    
+    .formulario-cliente .ui-radio-options {
+        margin: 0 0.5rem;
+    }
+
+    .formulario-titulo {
+        font-size: 1.2rem;
+        margin-bottom: 0.875rem;
+    }
+
+    .formulario-input {
+        padding: 0.75rem 0.875rem;
+        font-size: 0.95rem;
+    }
+
+    .formulario-radio-group {
+        gap: 1rem;
+    }
+
+    .formulario-radio-group label {
+        font-size: 0.9rem;
+        padding: 0.2rem 0.4rem;
+    }
+} 
